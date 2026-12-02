@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config libssl-dev
+      - run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+      - run: rustup default 1.99.1
+      - name: Generate when this is the template
+        run: |
+          if grep -q '{{project-name}}' Cargo.toml; then
+            cargo install cargo-generate --version 0.26.0 --locked
+            cargo generate --path . --name registry-check --destination "$RUNNER_TEMP" --silent --vcs none
+            echo "PROJECT_DIR=$RUNNER_TEMP/registry-check" >> "$GITHUB_ENV"
+          else
+            echo "PROJECT_DIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          fi
+      - run: cargo build --locked
+        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Check discovery and API separation without devices
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          python3 scripts/init.py
+          sh scripts/run.sh > registry.log 2>&1 &
+          registry_pid=$!
+          trap 'kill "$registry_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/health; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1 || { cat registry.log; exit 1; }
+          python3 scripts/smoke.py

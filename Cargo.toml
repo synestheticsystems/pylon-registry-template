@@ -1,0 +1,11 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+koinon-pylon-server = { git = "https://github.com/synestheticsystems/pylon-sdk", rev = "66d25c7ca6270355e300af8595dec6cf1d3d7503" }
+tokio = { version = "1", features = ["macros", "rt", "signal"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+serde_json = "1"

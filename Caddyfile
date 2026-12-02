@@ -1,0 +1,10 @@
+# Replace this host with PYLON_APPLICATION_ADDRESS. Only discovery is public.
+registry.example.com {
+    @discovery path /.well-known/koinon-pylon /health
+    handle @discovery {
+        reverse_proxy 127.0.0.1:8080
+    }
+    handle {
+        respond 404
+    }
+}
