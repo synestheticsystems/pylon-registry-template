@@ -35,7 +35,8 @@ Edit `.env` for your installation:
 | `PYLON_SERVER_NAME` | The application name people see when approving access |
 | `PYLON_APPLICATION_ADDRESS` | Your application/registry host, without scheme or path |
 | `PYLON_OIDC_ISSUER` | Your provider's HTTPS issuer, without trailing slash |
-| `PYLON_STATION_CLIENT_ID` | A public native OIDC client using authorization code + PKCE, with redirect `group.koinon.pylon:/auth/callback` |
+| `PYLON_STATION_CLIENT_ID` | A public native OIDC client using authorization code + PKCE |
+| `PYLON_STATION_REDIRECT_MODE` | `custom_scheme` for `group.koinon.pylon:/auth/callback`, or `loopback` for a desktop client accepting `http://127.0.0.1:<ephemeral-port>/auth/callback` |
 | `PYLON_WEB_CLIENT_IDS` | Comma-separated client IDs whose ID tokens your back office exchanges for a registry session |
 | `PYLON_DATABASE_URL` | `sqlite:data/registry.sqlite`, or your Postgres URL |
 | `PYLON_RELAYS` | `iroh-public`, your relay URL, or `disabled` |
@@ -45,6 +46,10 @@ The provider must issue RS256 ID tokens with `sub`, `iss`, `aud`, `exp` and `non
 Pylon requests `openid profile email`. Register your own clients; this template contains
 no Koinon service credentials. Your business software owns its OIDC login and nonce
 validation. A station's sign-in alone does not create your back-office session.
+
+For direct Google sign-in, follow [Google desktop sign-in](docs/google-sign-in.md).
+Loopback requires a Pylon build that supports that callback mode; the original 0.1.1
+build 7 uses only the custom URL callback. Keep `custom_scheme` for existing integrations.
 
 ## Run and validate without a printer
 

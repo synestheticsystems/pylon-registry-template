@@ -2683,7 +2683,7 @@ dependencies = [
 [[package]]
 name = "koinon-pylon-model"
 version = "0.0.0"
-source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=66d25c7ca6270355e300af8595dec6cf1d3d7503#66d25c7ca6270355e300af8595dec6cf1d3d7503"
+source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=5212685b74f35b0de6e634a58a537fee67dd70f6#5212685b74f35b0de6e634a58a537fee67dd70f6"
 dependencies = [
  "ankurah",
  "ankurah-commons",
@@ -2697,7 +2697,7 @@ dependencies = [
 [[package]]
 name = "koinon-pylon-protocol"
 version = "0.0.0"
-source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=66d25c7ca6270355e300af8595dec6cf1d3d7503#66d25c7ca6270355e300af8595dec6cf1d3d7503"
+source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=5212685b74f35b0de6e634a58a537fee67dd70f6#5212685b74f35b0de6e634a58a537fee67dd70f6"
 dependencies = [
  "ankurah",
  "ankurah-commons",
@@ -2718,7 +2718,7 @@ dependencies = [
 [[package]]
 name = "koinon-pylon-server"
 version = "0.0.0"
-source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=66d25c7ca6270355e300af8595dec6cf1d3d7503#66d25c7ca6270355e300af8595dec6cf1d3d7503"
+source = "git+https://github.com/synestheticsystems/pylon-sdk?rev=5212685b74f35b0de6e634a58a537fee67dd70f6#5212685b74f35b0de6e634a58a537fee67dd70f6"
 dependencies = [
  "ankurah",
  "ankurah-commons",

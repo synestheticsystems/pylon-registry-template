@@ -11,6 +11,7 @@ values = {
     'PYLON_IROH_SECRET_KEY': secrets.token_hex(32),
     'PYLON_SESSION_SIGNING_KEY': key,
     'PYLON_OIDC_ISSUER': 'https://identity.example.com',
+    'PYLON_STATION_REDIRECT_MODE': 'custom_scheme',
     'PYLON_STATION_CLIENT_ID': 'replace-with-your-native-client-id',
     'PYLON_WEB_CLIENT_IDS': 'replace-with-your-application-client-id',
     'PYLON_RELAYS': 'iroh-public',
