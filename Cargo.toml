@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-koinon-pylon-server = { git = "https://github.com/synestheticsystems/pylon-sdk", rev = "5212685b74f35b0de6e634a58a537fee67dd70f6" }
+koinon-pylon-server = { git = "https://github.com/synestheticsystems/pylon-sdk", rev = "2cf9562450746d592cd812a543d8306e3cce4a65" }
 tokio = { version = "1", features = ["macros", "rt", "signal"] }
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
 serde_json = "1"

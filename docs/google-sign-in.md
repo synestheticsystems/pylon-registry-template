@@ -10,16 +10,25 @@ In [Google Auth Platform](https://console.cloud.google.com/auth/overview), selec
 project for your application and configure its branding and audience. For an external
 application still in testing, add the Google accounts you will use as test users.
 Request only `openid`, `profile`, and `email`; this registry needs no Gmail or Drive access.
-Create an OAuth client with application type **Desktop app** and copy its client ID.
+Create an OAuth client with application type **Desktop app** and copy its client ID
+and the client secret Google assigns to that **desktop** client.
 
 Pylon opens the system browser and uses PKCE. It binds a temporary listener to
 `127.0.0.1` before opening the page and sends Google a redirect such as
 `http://127.0.0.1:54321/auth/callback`. The port changes each time. Do not register a
-Web application client with one fixed callback port for this flow. Pylon sends no
-client secret; desktop clients cannot keep one confidential.
+Web application client with one fixed callback port for this flow.
+
+Google requires its desktop client-secret parameter during token exchange. For installed
+apps, Google explicitly treats this as a publicly distributed value, not a confidential
+credential. Pylon publishes it as `public_client_secret` in registry discovery and sends
+it only in the token POST, never in the browser authorization URL. PKCE still protects
+the authorization code. **Never put a web-application secret, service-account key, or
+other confidential credential in this setting.**
 
 Google's [desktop OAuth instructions](https://developers.google.com/identity/protocols/oauth2/native-app)
-describe the loopback flow and native-client registration.
+describe the loopback flow and native-client registration. Its
+[installed-application overview](https://developers.google.com/identity/protocols/oauth2#installed)
+explains why this client parameter is not treated as confidential.
 
 ## Configure and expose the registry
 
@@ -32,6 +41,7 @@ export PYLON_APPLICATION_ADDRESS='registry.your-domain.example'
 export PYLON_OIDC_ISSUER='https://accounts.google.com'
 export PYLON_STATION_CLIENT_ID='YOUR_DESKTOP_CLIENT_ID.apps.googleusercontent.com'
 export PYLON_STATION_REDIRECT_MODE='loopback'
+export PYLON_STATION_PUBLIC_CLIENT_SECRET='YOUR_PUBLIC_DESKTOP_CLIENT_VALUE'
 ```
 
 The example hostname is a placeholder; use a host you control. Keep the generated
@@ -52,6 +62,7 @@ The public discovery document must contain this fragment:
   "redirect_mode": "loopback",
   "issuer": "https://accounts.google.com",
   "client_id": "YOUR_DESKTOP_CLIENT_ID.apps.googleusercontent.com",
+  "public_client_secret": "YOUR_PUBLIC_DESKTOP_CLIENT_VALUE",
   "oidc_scopes": ["openid", "profile", "email"]
 }
 ```
@@ -84,6 +95,9 @@ data; do not reuse production identities.
 
 - **Redirect mismatch:** check that the Google client is a Desktop app and the public
   discovery document says `loopback`. A cached copy can still advertise old settings.
+- **Client secret is missing:** set `PYLON_STATION_PUBLIC_CLIENT_SECRET` to the value
+  assigned to this Desktop app client, and verify the running registry advertises it.
+  This value is public; it is never a confidential web-client credential.
 - **Access blocked:** verify the account is permitted by your consent-screen audience,
   test-user list, and any Google Workspace administrator policy.
 - **Browser cannot connect after login:** use the same computer and finish within ten

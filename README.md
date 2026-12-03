@@ -37,6 +37,7 @@ Edit `.env` for your installation:
 | `PYLON_OIDC_ISSUER` | Your provider's HTTPS issuer, without trailing slash |
 | `PYLON_STATION_CLIENT_ID` | A public native OIDC client using authorization code + PKCE |
 | `PYLON_STATION_REDIRECT_MODE` | `custom_scheme` for `group.koinon.pylon:/auth/callback`, or `loopback` for a desktop client accepting `http://127.0.0.1:<ephemeral-port>/auth/callback` |
+| `PYLON_STATION_PUBLIC_CLIENT_SECRET` | Optional **public desktop-client** token parameter for Google. Deliberately published in discovery; never use a confidential web-client secret or service-account credential. Requires `loopback`. |
 | `PYLON_WEB_CLIENT_IDS` | Comma-separated client IDs whose ID tokens your back office exchanges for a registry session |
 | `PYLON_DATABASE_URL` | `sqlite:data/registry.sqlite`, or your Postgres URL |
 | `PYLON_RELAYS` | `iroh-public`, your relay URL, or `disabled` |
